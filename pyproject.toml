@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycrap"
+version = "0.1.0"
+description = "Zero-dependency CRAP (Change Risk Anti-Patterns) analysis tool for Python code designed for coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+coverage = ["coverage>=7.0"]
+dev = ["pytest>=7.0", "coverage>=7.0"]
+
+[project.scripts]
+pycrap = "pycrap.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
